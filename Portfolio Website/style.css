@@ -1,0 +1,539 @@
+/* Professional Dark Tech Theme (Final Polish) */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #0f141a;
+  --bg-pattern: radial-gradient(#1f2933 1px, transparent 1px);
+  --card-bg: rgba(22, 28, 36, 0.7);
+  /* Glassy card */
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --accent-color: #ff6d50;
+  --accent-hover: #ff8a73;
+  --accent-gradient: linear-gradient(135deg, #ff6d50 0%, #d94025 100%);
+  --nav-bg: rgba(15, 20, 26, 0.85);
+  /* Glassy nav */
+  --font-main: 'Poppins', sans-serif;
+  --max-width: 1000px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 5px;
+  border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  background-image: var(--bg-pattern);
+  background-size: 20px 20px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Floating Background Particles */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  opacity: 0.4;
+  animation: floatBG 15s infinite ease-in-out;
+}
+
+body::before {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-color);
+  top: -100px;
+  right: -100px;
+}
+
+body::after {
+  width: 250px;
+  height: 250px;
+  background: #4a5568;
+  /* Cool gray blob */
+  bottom: 0px;
+  left: -50px;
+  animation-delay: 2s;
+}
+
+@keyframes floatBG {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(20px, 40px) scale(1.1);
+  }
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-primary);
+  margin-bottom: 0.5em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+}
+
+a {
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+/* Header Section */
+.header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.profilepic {
+  position: relative;
+  z-index: 2;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 4px solid var(--bg-color);
+  box-shadow: 0 0 20px rgba(255, 109, 80, 0.3);
+  margin-bottom: 1.5rem;
+  transition: var(--transition);
+  animation: floatProfile 6s ease-in-out infinite;
+}
+
+@keyframes floatProfile {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.name {
+  position: relative;
+  z-index: 2;
+  font-size: 4rem;
+  margin: 0.5rem 0;
+  letter-spacing: -1px;
+  background: linear-gradient(to right, white, #e0e0e0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Typewriter Subtitle */
+.subtitle {
+  position: relative;
+  z-index: 2;
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  font-weight: 500;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  /* Ensures the content is not revealed until the animation */
+  border-right: .15em solid var(--accent-color);
+  /* The cursor */
+  white-space: nowrap;
+  /* Keeps the content on a single line */
+  margin: 0 auto 2rem;
+  letter-spacing: .10em;
+  animation:
+    typing 3.5s steps(40, end),
+    blink-caret .75s step-end infinite;
+  max-width: fit-content;
+}
+
+/* The typing effect */
+@keyframes typing {
+  from {
+    width: 0
+  }
+
+  to {
+    width: 100%
+  }
+}
+
+/* The typewriter cursor effect */
+@keyframes blink-caret {
+
+  from,
+  to {
+    border-color: transparent
+  }
+
+  50% {
+    border-color: var(--accent-color);
+  }
+}
+
+/* Resume Button */
+.resume-btn {
+  position: relative;
+  z-index: 2;
+  padding: 1rem 3rem;
+  background: var(--accent-gradient);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  box-shadow: 0 10px 20px rgba(255, 109, 80, 0.2);
+  transition: var(--transition);
+}
+
+.resume-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(255, 109, 80, 0.4);
+}
+
+/* Navigation */
+.navbar {
+  position: sticky;
+  top: 20px;
+  margin: 0 auto;
+  width: 90%;
+  max-width: var(--max-width);
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.navbar a:hover {
+  color: white;
+}
+
+.navbar a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* Main Content Layout */
+article {
+  max-width: var(--max-width);
+  margin: 6rem auto;
+  padding: 3rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(5px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative;
+  transition: var(--transition);
+  overflow: hidden;
+  /* For shine effect */
+}
+
+/* Hover Shine Effect */
+article::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent);
+  transition: 0.5s;
+}
+
+article:hover::after {
+  left: 100%;
+}
+
+article:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Timeline Line (Desktop) */
+@media (min-width: 769px) {
+  article::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+    opacity: 0.3;
+  }
+}
+
+article h3 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+article h3::first-letter {
+  color: var(--accent-color);
+  font-size: 2.2rem;
+}
+
+/* Skills (Floating Chips) */
+article button {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  padding: 0.7rem 1.4rem;
+  margin: 0.4rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-block;
+}
+
+article button:hover {
+  background: rgba(255, 109, 80, 0.1);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 109, 80, 0.2);
+}
+
+/* Projects Section */
+article h4 {
+  font-size: 1.4rem;
+  margin-top: 3rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+article h4::before {
+  content: '>';
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* Connect Section */
+.contact-links {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.contact-links a {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.contact-links a:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  box-shadow: 0 10px 20px rgba(255, 109, 80, 0.3);
+  transform: translateY(-5px);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 3rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ---------------- Responsive Design ---------------- */
+
+/* Tablet (Max-width 1024px) */
+@media (max-width: 1024px) {
+  article {
+    max-width: 90%;
+  }
+}
+
+/* Mobile Large (Max-width 768px) */
+@media (max-width: 768px) {
+  .header {
+    padding: 4rem 1rem;
+    min-height: auto;
+    /* Remove fixed height on mobile */
+  }
+
+  .name {
+    font-size: 2.8rem;
+    line-height: 1.1;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    white-space: normal;
+    /* Wrap text */
+    animation: none;
+    /* Disable typewriter on mobile for better read */
+    border: none;
+    max-width: 100%;
+  }
+
+  .navbar {
+    top: 0;
+    width: 100%;
+    border-radius: 0;
+    padding: 1rem;
+    position: relative;
+    /* Unstick or keep sticky, relative is safer for overlay issues */
+  }
+
+  .navbar ul {
+    gap: 1rem;
+    font-size: 0.8rem;
+  }
+
+  article {
+    margin: 2rem 1rem;
+    padding: 1.5rem;
+  }
+
+  /* Hide timeline line on mobile */
+  article::before {
+    display: none;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .contact-links a {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* Mobile Small (Max-width 480px) */
+@media (max-width: 480px) {
+  .name {
+    font-size: 2.2rem;
+  }
+
+  .profilepic {
+    width: 140px;
+    height: 140px;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .resume-btn {
+    width: 100%;
+    padding: 0.8rem 1rem;
+  }
+
+  article {
+    padding: 1.2rem;
+    margin: 1.5rem 0.5rem;
+  }
+
+  article h3 {
+    font-size: 1.5rem;
+  }
+}
